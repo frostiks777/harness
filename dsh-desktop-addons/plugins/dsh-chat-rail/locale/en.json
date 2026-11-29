@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat rail",
+    "description": "Shows recent chats as icon buttons beside the collapsed left sidebar, so another session opens without expanding it."
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: chat-rail
+      name: '@local/dsh-chat-rail'

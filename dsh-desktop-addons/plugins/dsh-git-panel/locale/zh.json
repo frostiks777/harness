@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git 面板",
+    "description": "在右侧栏的「Start」指南中添加 Git 卡片，显示分支、工作区文件树和最近提交。"
+  }
+}

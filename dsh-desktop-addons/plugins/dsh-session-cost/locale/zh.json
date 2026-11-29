@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "会话花费",
+    "description": "按 DeepSeek API 价格显示当前会话的预计花费。"
+  },
+  "spend": {
+    "title": "本次会话预计花费",
+    "input": "输入（缓存未命中）",
+    "cacheRead": "输入（缓存命中）",
+    "cacheWrite": "缓存写入",
+    "output": "输出",
+    "requests": "{count} 次模型请求",
+    "note": "按 DeepSeek API 价格，每次请求按高峰或空闲时段计价",
+    "aria": "本次会话预计花费 {amount}",
+    "tokens": "{count} tokens"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git panel",
+    "description": "Adds a Git card to the right Sidebar Start guide with the branch, a working-tree file tree, and recent commits."
+  }
+}

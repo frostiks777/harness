@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "Session Spend",
+    "description": "Shows the estimated money spent in the current session at DeepSeek API prices."
+  },
+  "spend": {
+    "title": "Estimated session spend",
+    "input": "Input (cache miss)",
+    "cacheRead": "Input (cache hit)",
+    "cacheWrite": "Cache write",
+    "output": "Output",
+    "requests": "{count} model requests",
+    "note": "DeepSeek API prices with each request priced at its peak or off-peak rate",
+    "aria": "{amount} estimated session spend",
+    "tokens": "{count} tokens"
+  }
+}

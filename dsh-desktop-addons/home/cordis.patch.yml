@@ -1,0 +1,106 @@
+# Personal home-level patch layer for DeepSeek Harness.
+#
+# $DSH_HOME/cordis.patch.yml applies to every profile on this machine (the
+# desktop app included) and is composed after each profile's own
+# cordis.patch.yml, so machine-wide preferences belong here.
+#
+# Ported from this repo's other agent harnesses:
+#   opencode.jsonc  "agents.explore"  -> the read-only "Explore" preset below
+#   .claude/settings.json deny/ask    -> DSH approval is only ask/never and has
+#                                        no per-command rule list, so the part
+#                                        that can be enforced lives in
+#                                        ~/.dsh/AGENTS.md instead of a plugin.
+#
+# Delete this file to return to the stock desktop composition.
+
+- insert:
+    # Read-only research preset: the DSH analogue of opencode's "explore"
+    # agent. It mounts no shell and no write/edit tools, so a session started
+    # with it cannot mutate the workspace. Selectable per session.
+    #
+    # Not wired as a subagent preset on purpose: `tool-subagent` sits inside
+    # `preset-standard.config.plugins`, and a patch cannot reach a nested list
+    # without restating the whole standard preset, which would silently lose
+    # new upstream tools on every DSH upgrade. The delegation rule in
+    # ~/.dsh/AGENTS.md covers read-only child briefs meanwhile.
+    - id: preset-explore
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: explore
+        name: Explore (read-only)
+        description: Reads files, searches the workspace, and reads the web. No write, edit, or shell tools.
+        order: 2
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are a read-only research agent powered by the {{model}} model.
+                Investigate and report. You cannot modify files or run commands; when a task
+                requires either, say so plainly and return your findings instead.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              # Read and read_image stay; write/edit are omitted, not merely
+              # sandboxed, so no approval prompt can re-enable them.
+              write: false
+              edit: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          # Same compaction group as the standard preset: research sessions run
+          # long, and without it a read-only session dies at the context cap.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+
+- insert:
+    # MCP server from opencode.jsonc, kept disabled on purpose: enabled by
+    # default it spawns `bunx shadcn mcp` on every harness start, and the
+    # server is only useful in a checkout that has components.json. Flip
+    # `disabled` to false (or delete the line) to use it.
+    - id: mcp-shadcn
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: shadcn
+        transport: stdio
+        command: bunx
+        args: ['shadcn@latest', 'mcp']
+        toolCallTimeoutMs: 60000
