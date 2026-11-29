@@ -22,34 +22,36 @@
 
 ## Установка
 
-Проверено на DSH Desktop **44.7.0** (Windows).
+Проверено на DSH Desktop **44.7.0**. Поддерживаются Windows и Fedora/Linux.
 
 1. Склонируйте репозиторий на новый ноутбук.
-2. Запустите DSH Desktop хотя бы раз — появится `%USERPROFILE%\.dsh\profiles\desktop`.
-3. В PowerShell выполните:
-
-   ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\dsh-desktop-addons\install.ps1
-   ```
-
+2. Запустите DSH Desktop хотя бы раз — появится `~/.dsh/profiles/desktop`.
+3. Запустите установщик из корня репозитория:
+   - **Windows:** `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\dsh-desktop-addons\install.ps1`
+   - **Fedora/Linux:** `bash dsh-desktop-addons/install.sh`
 4. Перезапустите DSH Desktop.
 
-Скрипт копирует плагины в `%USERPROFILE%\.dsh\local-plugins`, обновляет профиль
-`desktop` (`package.json` + `cordis.patch.yml`), ставит зависимости через встроенный
-pnpm и делает бэкапы всех заменяемых файлов.
+Скрипт копирует плагины в `~/.dsh/local-plugins`, обновляет профиль `desktop`
+(`package.json` + `cordis.patch.yml`), ставит зависимости через встроенный pnpm и делает
+бэкапы всех заменяемых файлов.
 
-Подробные шаги, ручная установка и откат — в [INSTALL.md](INSTALL.md).
+Если установку выполняет агент — дайте ему [INSTALL-AGENT.md](INSTALL-AGENT.md): там
+разведка, проверки PASS/FAIL и откат. Подробные шаги и ручная установка для обеих ОС —
+в [INSTALL.md](INSTALL.md).
 
 ## Требования
 
-- DSH Desktop для Windows. Плагины — клиентские расширения на React; сборка не нужна,
-  `client.js` уже готов.
+- DSH Desktop для Windows или Linux. Плагины — клиентские расширения на React; сборка
+  не нужна, `client.js` уже готов.
+- На Fedora дополнительно нужны `bash` и `git`; node и pnpm установщик берёт из runtime
+  DSH. `gh` CLI опционален: без него Git-панель работает, но не показывает счётчики
+  issue/PR.
 - Список моделей и ключ провайдера в `profile/desktop/cordis.patch.yml` — личные: ключ
   не хранится в репозитории, используется переменная окружения `OPENCODE_GO_API_KEY`.
   Если на новом ноуте провайдер другой, поправьте этот файл после установки.
 
 ## Откат
 
-`install.ps1` перед каждой заменой создаёт рядом копию с суффиксом `.bak-<дата-время>`.
-Достаточно вернуть бэкап на место и перезапустить DSH. Плагины лежат отдельно в
-`~/.dsh/local-plugins`, их можно удалить без затрагивания профиля.
+`install.ps1` и `install.sh` перед каждой заменой создают рядом копию с суффиксом
+`.bak-<дата-время>`. Достаточно вернуть бэкап на место и перезапустить DSH. Плагины
+лежат отдельно в `~/.dsh/local-plugins`, их можно удалить без затрагивания профиля.
