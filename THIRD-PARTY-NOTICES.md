@@ -1,11 +1,12 @@
 # Third-Party Notices
 
 Этот репозиторий содержит скиллы и документы из сторонних источников. Ниже перечислены
-источники, лицензии и условия перераспространения. Все внешние источники используют
-permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); скиллов, исключённых из-за лицензии,
-нет.
+источники, лицензии и условия перераспространения. Почти все внешние источники используют
+permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единственное исключение —
+`senior-secops` с условием Commons Clause (свободное использование и распространение
+разрешены, продажа — нет). Скиллов, полностью исключённых из-за лицензии, нет.
 
-Публикуемый набор — **86 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
+Публикуемый набор — **87 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
 в него не входят по решению Task 6: они привязаны к конкретному проекту-донору, а не к
 лицензионным ограничениям.
 
@@ -100,6 +101,24 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); скиллов, 
 - Upstream отмечает, что проект не является официально поддерживаемым продуктом Google.
 - Полный текст: https://github.com/google/elephant-goldfish-model/blob/main/LICENSE
 
+## senior-secops
+
+- Источник: https://github.com/borghei/Claude-Skills (путь `engineering/senior-secops`,
+  upstream commit `0337fda`).
+- Лицензия: **MIT + Commons Clause**, Copyright (c) 2025-2026 Amin Borghei (borghei).
+- Условие Commons Clause: использование, изменение, форк и бесплатное распространение
+  разрешены (в том числе для личных, учебных и внутренних бизнес-задач); **запрещена
+  продажа** скилла, перепаковка его как платного продукта и платный хостинг, чья
+  ценность в основном derives from these skills.
+- Скиллы: `senior-secops`. Полный upstream-бандл без изменений: `SKILL.md`,
+  5 references (включая `vulnerability_management_guide.md`), 3 Python-инструмента
+  (`security_scanner.py`, `vulnerability_assessor.py`, `compliance_checker.py`) и
+  примеры приложений в `assets/`.
+- Файл лицензии рядом со скиллом: `.agents/skills/senior-secops/LICENSE`.
+- Полный текст: https://github.com/borghei/Claude-Skills/blob/main/LICENSE
+- Это единственный источник в наборе не под чисто permissive-лицензией — остальные
+  MIT / Apache-2.0 / CC BY 4.0.
+
 ## Скиллы из tech-leads-club/agent-skills
 
 - Источник: https://github.com/tech-leads-club/agent-skills
@@ -143,8 +162,11 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); скиллов, 
 
 ## Исключения по лицензии
 
-Нет. Для всех внешних источников найдена permissive-лицензия (MIT, Apache-2.0 или
-CC BY 4.0), разрешающая перераспространение с сохранением атрибуции.
+Один источник не является чисто permissive: `senior-secops` распространяется под
+MIT + Commons Clause. Commons Clause разрешает использование, изменение и бесплатное
+распространение, но запрещает продажу скилла и платный хостинг на его основе. Если
+репозиторий будет продаваться как продукт, этот скилл нужно исключить из такой поставки.
+Остальные внешние источники — MIT, Apache-2.0 или CC BY 4.0.
 
 ## Тексты лицензий
 
@@ -155,3 +177,5 @@ CC BY 4.0), разрешающая перераспространение с с�
   `.agents/skills/migrate-to-rust/LICENSE.txt` и
   `.agents/skills/elephant-goldfish-model/LICENSE`.
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/legalcode
+- MIT + Commons Clause: https://github.com/borghei/Claude-Skills/blob/main/LICENSE ;
+  полный текст с условием Commons Clause лежит в `.agents/skills/senior-secops/LICENSE`.
