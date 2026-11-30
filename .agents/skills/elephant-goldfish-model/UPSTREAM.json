@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/google/elephant-goldfish-model",
+  "commit": "46933754e63c0424daa9c270d7e0734245d79560",
+  "version": "0.1.1",
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2026 Google LLC",
+  "adapted": "2026-11-30",
+  "layout": "canonical EGM bundle preserved inside this skill: skills/ (8 sub-skills), agents/ (10 reviewer personas), resources/ (execution rules and document standards), docs/ (host integration guides and quickstart)",
+  "changes": [
+    "${CLAUDE_PLUGIN_ROOT} references inside skills/*/SKILL.md rewritten to bundle-relative paths",
+    "added harness wrapper SKILL.md (this skill) that routes to the canonical sub-skill files and states how Goldfish subagents run",
+    "kept README.md, docs, TESTING.md and tests/ that the bundle links to; plugin.json not copied"
+  ]
+}

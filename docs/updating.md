@@ -8,7 +8,7 @@
    `.agents/shared/checks.md`, `opencode.jsonc`, `docs/agents/*`, `scripts/notify.ps1`.
 2. Перенеси изменения, **вычищая проектную специфику**: стек, команды, домены, IP,
    личные данные, `MEMORY.md`/`CONTEXT.md`/ADR, деплой и nginx.
-3. Прогони проверки: количество скиллов (84), отсутствие плейсхолдеров в README/INSTALL,
+3. Прогони проверки: количество скиллов (86), отсутствие плейсхолдеров в README/INSTALL,
    отсутствие личных маркеров и секретов.
 4. Осознанные расхождения фиксируй в commit message: например,
    `skills: exclude apply-design (course project)`.
