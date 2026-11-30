@@ -1,13 +1,14 @@
 ﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-    Переносит доработки интерфейса DSH Desktop на текущую машину.
+    Ставит UI-плагины DSH (рейка чатов, Git-панель, расход сессии) в профили DSH.
 
 .DESCRIPTION
     Копирует плагины dsh-chat-rail, dsh-git-panel и dsh-session-cost в
-    ~/.dsh/local-plugins, подключает их в профиле desktop, ставит зависимости
-    встроенным pnpm из DSH runtime и копирует настройки профиля и home-патч.
-    Все заменяемые файлы сохраняются рядом с суффиксом .bak-<дата-время>.
+    <DshHome>\local-plugins, подключает их в профилях desktop и web (по умолчанию —
+    во все найденные), ставит зависимости встроенным pnpm из DSH runtime и копирует
+    настройки профилей и home-патч. Все заменяемые файлы сохраняются рядом с
+    суффиксом .bak-<дата-время>.
 
 .PARAMETER DshHome
     Каталог DSH. По умолчанию %USERPROFILE%\.dsh.
@@ -15,8 +16,11 @@
 .PARAMETER PluginsDir
     Куда копировать плагины. По умолчанию <DshHome>\local-plugins.
 
+.PARAMETER Profiles
+    Профили, куда подключать плагины: desktop, web. По умолчанию — все найденные.
+
 .PARAMETER SkipProfileFiles
-    Не трогать cordis.patch.yml профиля и home-файлы.
+    Не трогать cordis.patch.yml профилей и home-файлы.
 
 .PARAMETER KeepHomeAgents
     Не перезаписывать ~/.dsh/AGENTS.md.
@@ -25,6 +29,7 @@
 param(
     [string]$DshHome = (Join-Path $env:USERPROFILE '.dsh'),
     [string]$PluginsDir,
+    [string[]]$Profiles,
     [switch]$SkipProfileFiles,
     [switch]$KeepHomeAgents
 )
@@ -49,8 +54,8 @@ function Backup-File {
 
 $repoRoot = $PSScriptRoot
 $sourcePlugins = Join-Path $repoRoot 'plugins'
-$profileDir = Join-Path $DshHome 'profiles\desktop'
-$profilePackage = Join-Path $profileDir 'package.json'
+$pluginNames = @('dsh-session-cost', 'dsh-git-panel', 'dsh-chat-rail')
+$supportedProfiles = @('desktop', 'web')
 
 if ([string]::IsNullOrWhiteSpace($PluginsDir)) {
     $PluginsDir = Join-Path $DshHome 'local-plugins'
@@ -59,11 +64,45 @@ if ([string]::IsNullOrWhiteSpace($PluginsDir)) {
 if (-not (Test-Path -LiteralPath $sourcePlugins)) {
     throw "Не найдена папка plugins рядом со скриптом: $sourcePlugins"
 }
-if (-not (Test-Path -LiteralPath $profilePackage)) {
-    throw "Не найден профиль desktop: $profileDir. Запустите DSH Desktop хотя бы раз и повторите."
+
+# Профили: явный список из -Profiles или все найденные среди поддерживаемых.
+$resolvedProfiles = @()
+
+function Get-ProfileDir {
+    param([string]$Profile)
+    return (Join-Path (Join-Path $DshHome 'profiles') $Profile)
 }
 
-$pluginNames = @('dsh-session-cost', 'dsh-git-panel', 'dsh-chat-rail')
+function Resolve-Profiles {
+    $found = @()
+    if ($null -ne $Profiles -and $Profiles.Count -gt 0) {
+        foreach ($raw in $Profiles) {
+            foreach ($profile in ([string]$raw -split '[, ]+')) {
+                $profile = $profile.Trim()
+                if ([string]::IsNullOrWhiteSpace($profile)) { continue }
+                if ($supportedProfiles -notcontains $profile) {
+                    throw "Неизвестный профиль «$profile»; поддерживаются: $($supportedProfiles -join ', ')."
+                }
+                $packagePath = Join-Path (Get-ProfileDir $profile) 'package.json'
+                if (-not (Test-Path -LiteralPath $packagePath)) {
+                    throw "Не найден профиль $profile`: $packagePath. Запустите DSH ($profile) хотя бы раз и повторите."
+                }
+                $found += $profile
+            }
+        }
+    } else {
+        foreach ($profile in $supportedProfiles) {
+            $packagePath = Join-Path (Get-ProfileDir $profile) 'package.json'
+            if (Test-Path -LiteralPath $packagePath) { $found += $profile }
+        }
+        if ($found.Count -eq 0) {
+            throw "Не найден ни один профиль DSH (desktop/web) в $(Join-Path $DshHome 'profiles'). Запустите DSH Desktop или 'dsh web' хотя бы раз и повторите."
+        }
+    }
+    return $found
+}
+
+$resolvedProfiles = @(Resolve-Profiles)
 
 Write-Step "Копирую плагины в $PluginsDir"
 New-Item -ItemType Directory -Force -Path $PluginsDir | Out-Null
@@ -83,49 +122,63 @@ foreach ($name in $pluginNames) {
     Write-Host "    $name"
 }
 
-Write-Step 'Подключаю плагины в профиле desktop'
-Backup-File -Path $profilePackage
-$pkg = Get-Content -LiteralPath $profilePackage -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($profile in $resolvedProfiles) {
+    $profileDir = Get-ProfileDir $profile
+    $profilePackage = Join-Path $profileDir 'package.json'
 
-if ($null -eq $pkg.PSObject.Properties['dependencies']) {
-    $pkg | Add-Member -MemberType NoteProperty -Name dependencies -Value ([pscustomobject]@{})
-}
-foreach ($name in $pluginNames) {
-    $id = "@local/$name"
-    $spec = 'link:' + ((Join-Path $PluginsDir $name) -replace '\\', '/')
-    $pkg.dependencies | Add-Member -MemberType NoteProperty -Name $id -Value $spec -Force
-    Write-Host "    зависимость $id"
-}
+    Write-Step "Подключаю плагины в профиле $profile"
+    Backup-File -Path $profilePackage
+    $pkg = Get-Content -LiteralPath $profilePackage -Raw -Encoding UTF8 | ConvertFrom-Json
 
-if ($null -eq $pkg.PSObject.Properties['dsh']) {
-    $pkg | Add-Member -MemberType NoteProperty -Name dsh -Value ([pscustomobject]@{})
-}
-if ($null -eq $pkg.dsh.PSObject.Properties['profile']) {
-    $pkg.dsh | Add-Member -MemberType NoteProperty -Name profile -Value ([pscustomobject]@{})
-}
-if ($null -eq $pkg.dsh.profile.PSObject.Properties['bundles']) {
-    $pkg.dsh.profile | Add-Member -MemberType NoteProperty -Name bundles -Value @()
-}
-$bundles = @($pkg.dsh.profile.bundles)
-foreach ($name in $pluginNames) {
-    $id = "@local/$name"
-    if ($bundles -notcontains $id) {
-        $bundles = $bundles + $id
-        Write-Host "    bundle $id"
+    if ($null -eq $pkg.PSObject.Properties['dependencies']) {
+        $pkg | Add-Member -MemberType NoteProperty -Name dependencies -Value ([pscustomobject]@{})
     }
-}
-$pkg.dsh.profile.bundles = $bundles
+    foreach ($name in $pluginNames) {
+        $id = "@local/$name"
+        $spec = 'link:' + ((Join-Path $PluginsDir $name) -replace '\\', '/')
+        $pkg.dependencies | Add-Member -MemberType NoteProperty -Name $id -Value $spec -Force
+        Write-Host "    зависимость $id"
+    }
 
-$json = $pkg | ConvertTo-Json -Depth 20
-$utf8 = New-Object System.Text.UTF8Encoding($false)
-[System.IO.File]::WriteAllText($profilePackage, $json + "`r`n", $utf8)
+    if ($null -eq $pkg.PSObject.Properties['dsh']) {
+        $pkg | Add-Member -MemberType NoteProperty -Name dsh -Value ([pscustomobject]@{})
+    }
+    if ($null -eq $pkg.dsh.PSObject.Properties['profile']) {
+        $pkg.dsh | Add-Member -MemberType NoteProperty -Name profile -Value ([pscustomobject]@{})
+    }
+    if ($null -eq $pkg.dsh.profile.PSObject.Properties['bundles']) {
+        $pkg.dsh.profile | Add-Member -MemberType NoteProperty -Name bundles -Value @()
+    }
+    $bundles = @($pkg.dsh.profile.bundles)
+    foreach ($name in $pluginNames) {
+        $id = "@local/$name"
+        if ($bundles -notcontains $id) {
+            $bundles = $bundles + $id
+            Write-Host "    bundle $id"
+        }
+    }
+    $pkg.dsh.profile.bundles = $bundles
+
+    $json = $pkg | ConvertTo-Json -Depth 20
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($profilePackage, $json + "`r`n", $utf8)
+}
 
 if (-not $SkipProfileFiles) {
-    Write-Step 'Копирую настройки профиля и home-патч'
-    $profilePatch = Join-Path $profileDir 'cordis.patch.yml'
-    Backup-File -Path $profilePatch
-    Copy-Item -LiteralPath (Join-Path $repoRoot 'profile\desktop\cordis.patch.yml') -Destination $profilePatch -Force
-    Write-Host '    profile/desktop/cordis.patch.yml'
+    Write-Step 'Копирую настройки профилей и home-патч'
+    foreach ($profile in $resolvedProfiles) {
+        $profileDir = Get-ProfileDir $profile
+        $sourcePatch = Join-Path (Join-Path $repoRoot 'profile') $profile
+        $sourcePatch = Join-Path $sourcePatch 'cordis.patch.yml'
+        if (Test-Path -LiteralPath $sourcePatch) {
+            $targetPatch = Join-Path $profileDir 'cordis.patch.yml'
+            Backup-File -Path $targetPatch
+            Copy-Item -LiteralPath $sourcePatch -Destination $targetPatch -Force
+            Write-Host "    profile/$profile/cordis.patch.yml"
+        } else {
+            Write-Warning "В репозитории нет profile/$profile/cordis.patch.yml — патч профиля $profile не меняю."
+        }
+    }
 
     $homePatch = Join-Path $DshHome 'cordis.patch.yml'
     Backup-File -Path $homePatch
@@ -140,7 +193,7 @@ if (-not $SkipProfileFiles) {
     }
 }
 
-Write-Step 'Ставлю зависимости профиля (встроенный pnpm)'
+Write-Step 'Ставлю зависимости профилей (встроенный pnpm)'
 $nodeExe = $null
 $pnpmMjs = $null
 $runtimeRoot = Join-Path $DshHome 'dsh-runtimes'
@@ -164,30 +217,44 @@ if ($null -eq $nodeExe) {
 }
 
 if ($null -ne $nodeExe -and $null -ne $pnpmMjs) {
-    & $nodeExe $pnpmMjs install --dir $profileDir
-    if ($LASTEXITCODE -ne 0) {
-        throw "pnpm install завершился с кодом $LASTEXITCODE."
+    foreach ($profile in $resolvedProfiles) {
+        $profileDir = Get-ProfileDir $profile
+        & $nodeExe $pnpmMjs install --dir $profileDir
+        if ($LASTEXITCODE -ne 0) {
+            throw "pnpm install для профиля $profile завершился с кодом $LASTEXITCODE."
+        }
     }
 } else {
-    Write-Warning 'pnpm из DSH runtime не найден. Перезапустите DSH Desktop — он доустановит зависимости профиля сам. Если плагины не появились, выполните pnpm install вручную в:'
-    Write-Warning "    $profileDir"
+    Write-Warning 'pnpm из DSH runtime не найден. Перезапустите DSH — он доустановит зависимости профилей сам. Если плагины не появились, выполните pnpm install вручную в:'
+    foreach ($profile in $resolvedProfiles) {
+        Write-Warning "    $(Get-ProfileDir $profile)"
+    }
 }
 
 Write-Step 'Проверка'
 $missing = @()
-foreach ($name in $pluginNames) {
-    $link = Join-Path $profileDir "node_modules\@local\$name"
-    if (-not (Test-Path -LiteralPath $link)) {
-        $missing += $name
+foreach ($profile in $resolvedProfiles) {
+    $profileDir = Get-ProfileDir $profile
+    foreach ($name in $pluginNames) {
+        $link = Join-Path $profileDir "node_modules\@local\$name"
+        if (Test-Path -LiteralPath $link) {
+            Write-Host "    [$profile] @local/$name на месте"
+        } else {
+            $missing += "[$profile] $name"
+        }
     }
 }
-if ($missing.Count -eq 0) {
-    Write-Host '    @local/* на месте' -ForegroundColor Green
-} else {
+if ($missing.Count -gt 0) {
     Write-Warning ("Не созданы ссылки: " + ($missing -join ', '))
 }
 
 Write-Host ''
-Write-Host 'Готово. Перезапустите DSH Desktop.' -ForegroundColor Green
-Write-Host 'Ожидаемо: рейка чатов у свёрнутого левого меню, карточка Git справа,'
-Write-Host 'оценка расходов под композером.'
+if ($missing.Count -eq 0) {
+    Write-Host ("Готово. Профили: " + ($resolvedProfiles -join ', ')) -ForegroundColor Green
+    Write-Host 'DSH Desktop — перезапустите приложение; dsh web — обновите страницу в браузере.'
+    Write-Host 'Ожидаемо: рейка чатов у свёрнутого левого меню, карточка Git справа,'
+    Write-Host 'оценка расходов под композером.'
+} else {
+    Write-Warning 'Установка завершена с предупреждениями: перезапустите DSH и проверьте ссылки.'
+    exit 1
+}

@@ -30,6 +30,14 @@
 - `docs/agents/` — работа с issue-трекером, метками и комментариями в коде.
 - `scripts/notify.ps1` — уведомление на Windows.
 
+## DSH add-ons
+
+`dsh-desktop-addons/` — доработки интерфейса **DeepSeek Harness (DSH)**: рейка недавних
+чатов, карточка Git в правой панели и счётчик расходов сессии. Ставятся в профили
+`desktop` (DSH Desktop) и `web` (`dsh web`): установщики `install.sh` (Linux) и
+`install.ps1` (Windows) находят профили сами и делают бэкапы заменяемых файлов.
+Подробности — [dsh-desktop-addons/README.md](dsh-desktop-addons/README.md).
+
 ## Требования
 
 - OpenCode v2.
