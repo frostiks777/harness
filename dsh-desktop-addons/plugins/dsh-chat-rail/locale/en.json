@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Chat rail",
-    "description": "Recent and pinned chats beside the collapsed left sidebar. Pinned chats stay in the rail, at most five chips show, and rail colours are configurable."
+    "description": "Recent and pinned chats beside the collapsed left sidebar. Pinned chats stay in the rail (max five), and rail, avatar and per-icon colours are configurable."
   }
 }
