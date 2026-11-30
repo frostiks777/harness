@@ -39,6 +39,9 @@ window.__ModuleLoader__.load({
       'settings.avatarAccent': 'Accent colour',
       'settings.avatarSolid': 'One colour',
       'settings.solid': 'Avatar colour',
+      'settings.icons': 'Icon colours',
+      'settings.iconsReset': 'Reset icon colours',
+      'settings.iconDefault': 'Default colour',
       'settings.theme': 'Use theme colour',
       'settings.reset': 'Reset to theme',
     };
@@ -57,6 +60,9 @@ window.__ModuleLoader__.load({
       'settings.avatarAccent': 'Цвет акцента',
       'settings.avatarSolid': 'Один цвет',
       'settings.solid': 'Цвет аватара',
+      'settings.icons': 'Цвета иконок',
+      'settings.iconsReset': 'Сбросить цвета иконок',
+      'settings.iconDefault': 'Цвет по умолчанию',
       'settings.theme': 'Цвет темы',
       'settings.reset': 'Сбросить к теме',
     };
@@ -75,6 +81,9 @@ window.__ModuleLoader__.load({
       'settings.avatarAccent': '强调色',
       'settings.avatarSolid': '单一颜色',
       'settings.solid': '头像颜色',
+      'settings.icons': '图标颜色',
+      'settings.iconsReset': '恢复图标颜色',
+      'settings.iconDefault': '默认颜色',
       'settings.theme': '使用主题颜色',
       'settings.reset': '恢复主题',
     };
@@ -85,6 +94,7 @@ window.__ModuleLoader__.load({
       background: '',
       avatars: 'hue',
       solid: '#4f6bed',
+      chatColors: Object.freeze({}),
     });
 
     /** Colour shown by a picker while the setting still follows the theme. */
@@ -131,6 +141,19 @@ window.__ModuleLoader__.load({
       return hash % 360;
     }
 
+    /** Convert an HSL triple into the `#rrggbb` form a colour input expects. */
+    function hslToHex(hue, saturation, lightness) {
+      const s = saturation / 100;
+      const l = lightness / 100;
+      const a = s * Math.min(l, 1 - l);
+      const channel = (n) => {
+        const k = (n + hue / 30) % 12;
+        const value = l - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1)));
+        return Math.round(255 * value).toString(16).padStart(2, '0');
+      };
+      return `#${channel(0)}${channel(8)}${channel(4)}`;
+    }
+
     /** Last path segment of a workspace directory. */
     function baseName(path) {
       if (typeof path !== 'string') return '';
@@ -150,11 +173,20 @@ window.__ModuleLoader__.load({
         if (raw === null) return { ...DEFAULT_SETTINGS };
         const parsed = JSON.parse(raw);
         const avatars = parsed?.avatars;
+        const chatColors = {};
+        const storedColors = parsed?.chatColors;
+        if (storedColors !== null && typeof storedColors === 'object' && !Array.isArray(storedColors)) {
+          for (const [sessionId, value] of Object.entries(storedColors)) {
+            const color = plainColor(value);
+            if (color !== '') chatColors[sessionId] = color;
+          }
+        }
         return {
           accent: plainColor(parsed?.accent),
           background: plainColor(parsed?.background),
           avatars: avatars === 'accent' || avatars === 'solid' ? avatars : 'hue',
           solid: plainColor(parsed?.solid) || DEFAULT_SETTINGS.solid,
+          chatColors,
         };
       } catch {
         return { ...DEFAULT_SETTINGS };
@@ -207,12 +239,17 @@ window.__ModuleLoader__.load({
       'justify-content:center;cursor:pointer;padding:0}',
       '.dsh-chat-rail-gear:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2)}',
       '.dsh-chat-rail-gear:focus-visible{outline:2px solid var(--chat-rail-accent,var(--dsw-alias-brand-primary));outline-offset:2px}',
-      '.dsh-chat-rail-panel{position:absolute;left:calc(100% + 12px);bottom:0;width:236px;z-index:3;',
+      '.dsh-chat-rail-panel{position:absolute;left:calc(100% + 12px);bottom:0;width:268px;z-index:3;',
       'display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;',
+      'max-height:min(72vh,540px);overflow-y:auto;',
       'border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-overlay);',
       'color:var(--dsw-alias-label-primary);box-shadow:0 12px 32px rgb(0 0 0 / 28%);',
       'font:400 11px/1.4 var(--dsw-font-family-ui,system-ui,sans-serif)}',
       '.dsh-chat-rail-panel-title{font-weight:600;font-size:11px;letter-spacing:.02em}',
+      '.dsh-chat-rail-panel-section{margin-top:2px;padding-top:8px;border-top:1px solid var(--dsw-alias-border-l1);',
+      'font-weight:600;font-size:11px;letter-spacing:.02em}',
+      '.dsh-chat-rail-chat-label{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;',
+      'color:var(--dsw-alias-label-secondary)}',
       '.dsh-chat-rail-field{display:flex;align-items:center;justify-content:space-between;gap:8px}',
       '.dsh-chat-rail-field-label{color:var(--dsw-alias-label-secondary)}',
       '.dsh-chat-rail-swatches{display:flex;align-items:center;gap:4px}',
@@ -268,7 +305,7 @@ window.__ModuleLoader__.load({
     }
 
     /** The colour settings popover; rendered only while open. */
-    function SettingsPanel({ settings, tr, update, reset }) {
+    function SettingsPanel({ settings, tr, update, reset, chats, setChatColor, resetChatColors }) {
       return h('div', {
         className: 'dsh-chat-rail-panel',
         role: 'dialog',
@@ -312,6 +349,29 @@ window.__ModuleLoader__.load({
             onClear: () => update({ solid: DEFAULT_SETTINGS.solid }),
           })
           : null,
+        h('div', { className: 'dsh-chat-rail-panel-section' }, tr('settings.icons')),
+        chats.map((chat) => h('label', { key: chat.id, className: 'dsh-chat-rail-field' },
+          h('span', { className: 'dsh-chat-rail-chat-label', title: chat.title }, chat.title),
+          h('span', { className: 'dsh-chat-rail-swatches' },
+            h('input', {
+              className: 'dsh-chat-rail-color',
+              type: 'color',
+              value: settings.chatColors[chat.id] ?? chat.defaultColor,
+              'aria-label': `${tr('settings.icons')}: ${chat.title}`,
+              onChange: (event) => setChatColor(chat.id, event.target.value),
+            }),
+            h('button', {
+              type: 'button',
+              className: 'dsh-chat-rail-clear',
+              title: tr('settings.iconDefault'),
+              'aria-label': tr('settings.iconDefault'),
+              onClick: () => setChatColor(chat.id, null),
+            }, '↺')))),
+        h('button', {
+          type: 'button',
+          className: 'dsh-chat-rail-reset',
+          onClick: resetChatColors,
+        }, tr('settings.iconsReset')),
         h('button', {
           type: 'button',
           className: 'dsh-chat-rail-reset',
@@ -361,6 +421,25 @@ window.__ModuleLoader__.load({
         setSettings(next);
       }, []);
 
+      const setChatColor = React.useCallback((sessionId, color) => {
+        setSettings((previous) => {
+          const chatColors = { ...previous.chatColors };
+          if (color === null) delete chatColors[sessionId];
+          else chatColors[sessionId] = color;
+          const next = { ...previous, chatColors };
+          saveSettings(next);
+          return next;
+        });
+      }, []);
+
+      const resetChatColors = React.useCallback(() => {
+        setSettings((previous) => {
+          const next = { ...previous, chatColors: {} };
+          saveSettings(next);
+          return next;
+        });
+      }, []);
+
       if (sessions === undefined || sessions === null || sessions.phase !== 'ready') return null;
       const ids = Array.isArray(sessions.ids) ? sessions.ids : [];
       const byId = sessions.byId ?? {};
@@ -402,10 +481,17 @@ window.__ModuleLoader__.load({
 
       const accent = settings.accent || 'var(--dsw-alias-brand-primary)';
       const avatarBackground = (row) => {
+        const custom = settings.chatColors[row.id];
+        if (custom !== undefined) return custom;
         if (settings.avatars === 'accent') return accent;
         if (settings.avatars === 'solid') return settings.solid;
         return `hsl(${hueOf(row.id)} 42% 33%)`;
       };
+      const chatChoices = rows.map((row) => ({
+        id: row.id,
+        title: row.displayTitle ?? row.id,
+        defaultColor: hslToHex(hueOf(row.id), 42, 33),
+      }));
       const railStyle = {
         '--chat-rail-accent': accent,
         ...(settings.background === '' ? {} : { background: settings.background }),
@@ -473,7 +559,15 @@ window.__ModuleLoader__.load({
             onClick: () => setSettingsOpen((open) => !open),
           }, h(SettingsIcon, null)),
           settingsOpen
-            ? h(SettingsPanel, { settings, tr, update, reset })
+            ? h(SettingsPanel, {
+              settings,
+              tr,
+              update,
+              reset,
+              chats: chatChoices,
+              setChatColor,
+              resetChatColors,
+            })
             : null));
     }
 
