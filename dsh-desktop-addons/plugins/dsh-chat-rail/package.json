@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-chat-rail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Recent chats as a compact icon rail beside the collapsed left sidebar, so switching sessions needs no expansion.",
+  "description": "Recent and pinned chats as a compact icon rail beside the collapsed left sidebar: pinned chats always hold a slot, at most five chats show, and a settings popover changes accent, background and avatar colours.",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -18,7 +18,9 @@
     "icon.svg"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
