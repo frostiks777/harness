@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Replace with the provider/model chosen by the owner.
+  "model": "<provider>/<model>",
+
+  // Example: deny a provider. In a project config the array form is the one
+  // preserved by `opencode debug config`; an object may be silently dropped.
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "<disabled-provider>",
+      "effect": "deny"
+    }
+  ],
+
+  // Read-only explorer. This is the native V2 shape: an array of
+  // action/resource/effect rules. The V1 `permission` map is ignored in v2.
+  "agents": {
+    "explore": {
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "list", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" }
+      ]
+    }
+  },
+
+  // MCP is opt-in. Secrets go to environment variables, never here.
+  "mcp": {
+    "servers": {
+      "example": {
+        "type": "local",
+        "command": ["node", "<path-to-mcp-server>/index.mjs"],
+        "disabled": true
+      }
+    }
+  }
+}

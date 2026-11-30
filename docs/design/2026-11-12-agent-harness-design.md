@@ -107,6 +107,8 @@ agent-harness/
    - **GitHub Actions** — ставить ли адаптер `github-actions/` (потребует секретов
      `OPENROUTER_API_KEY` и переменной `OPENCODE_MODEL`).
    - **Claude/Cursor** — нужны ли адаптеры.
+   - **Secret Guard** — ставить ли адаптер `security/`: блокировка `git commit`
+     и `git push` с токенами, ключами и паролями.
 5. **Шаг 2 — копирование ядра** с сохранением dotfiles: `AGENTS.md`, `.agents/`,
    `opencode.jsonc`, `docs/agents/`, `scripts/notify.ps1`, `skills-lock.json`.
    **`LICENSE` харнесса не копируется** — это лицензия репозитория-источника, а не
@@ -129,6 +131,7 @@ agent-harness/
 |---|---|---|
 | `claude/` | `CLAUDE.md` (`@AGENTS.md`), `.claude/settings.json` (permissions deny/ask) | нет |
 | `cursor/` | `.cursor/commands/`, `hooks.json` | нет |
+| `security/` | `.opencode/plugins/secret-guard/` (V2-плагин + встроенный сканер), README | нет (добавлен 2026-11-23) |
 | `github-actions/` | `opencode.yml`, `opencode-triage.yml`, `opencode-review.yml`, `opencode-audit.yml`, `scripts/lighthouse-summary.mjs`, README | секрет `OPENROUTER_API_KEY`, variable `OPENCODE_MODEL` |
 | `telegram/` | `telegram-bot/` (скрипты + README + `package.json` + `.env.example`), `.opencode/plugins/telegram-autostart.js`, `.opencode/package.json` | токен бота и chat id — только в gitignored `.env` |
 

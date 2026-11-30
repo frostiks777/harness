@@ -1,0 +1,8 @@
+# Codex profile example.
+# Save as ~/.codex/<name>.config.toml and run: codex -p <name>
+# A profile is layered over config.toml; list only the keys it overrides.
+
+model = "<model>"
+model_reasoning_effort = "high"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

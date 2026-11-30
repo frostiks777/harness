@@ -6,7 +6,7 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единстве
 `senior-secops` с условием Commons Clause (свободное использование и распространение
 разрешены, продажа — нет). Скиллов, полностью исключённых из-за лицензии, нет.
 
-Публикуемый набор — **87 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
+Публикуемый набор — **88 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
 в него не входят по решению Task 6: они привязаны к конкретному проекту-донору, а не к
 лицензионным ограничениям.
 
@@ -61,6 +61,17 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единстве
 - Источник: https://github.com/ayghri/i-have-adhd
 - Лицензия: MIT, Copyright (c) 2026 Ayoub Ghriss
 - Скиллы: `i-have-adhd`.
+
+## reframe
+
+- Источник: https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md
+- Лицензия: MIT, Copyright (c) 2026 Lauren Tan.
+- Скиллы: `reframe`.
+- Локальная копия дословная; полный текст лицензии — `.agents/skills/reframe/LICENSE`,
+  источник и дата — `.agents/skills/reframe/SOURCE.md`.
+- `disable-model-invocation: true`: скилл вызывается вручную (`/reframe`), а не
+  авто-триггером.
+- Добавлен по запросу Андрея Петрушина, 30.11.2026 13:40.
 
 ## security-audit
 

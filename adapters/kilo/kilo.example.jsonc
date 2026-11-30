@@ -1,0 +1,52 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+
+  // Permissions use the Kilo/OpenCode V1-style map, not the OpenCode V2
+  // action/resource/effect array.
+  "permission": {
+    "bash": "ask",
+    "edit": "allow",
+    "read": { "*": "allow" },
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "skill": "allow",
+    "mcp": "ask",
+    "external_directory": { "*": "deny" }
+  },
+
+  // Kilo does not auto-load .agents/skills; list it per project.
+  "skills": {
+    "paths": [".agents/skills"]
+  },
+
+  // Read-only explorer. Kilo uses singular `agent` and inner `permission`.
+  "agent": {
+    "explore": {
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "mcp": "deny"
+      }
+    }
+  },
+
+  // Kilo uses a flat MCP map, unlike OpenCode's mcp.servers.
+  "mcp": {
+    "example": {
+      "type": "local",
+      "command": ["node", "<path-to-mcp-server>/index.mjs"],
+      "enabled": false
+    }
+  },
+
+  "compaction": {
+    "threshold_percent": 80
+  }
+}

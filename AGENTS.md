@@ -48,10 +48,28 @@ frontmatter. Имена директорий должны совпадать с 
 
 - Процессные: `interview`, `plan`, `ponytail`, `tdd`, `verify`, `commit-push`,
   `process-inbox`, `perform-task`, `continue`.
-- Вспомогательные — по триггеру из описания.
+- Постоянно полезные вспомогательные: `research` — перед внешними фактами и
+  ссылками; `security-audit` — перед релизом и при работе с секретами;
+  `diagnosing-bugs` — при сбоях и регрессиях; `harness-eval` — при изменении
+  `AGENTS.md`, скиллов и адаптеров.
+- Пользовательские (не авто-триггер): `reframe` — переформулировать задачу на
+  языке предметной области; вызывается вручную.
+- Остальные — по триггеру из `description`. Не включай все скиллы сразу:
+  список скиллов тоже занимает контекст.
 
 Новый скилл: создать `.agents/skills/<name>/SKILL.md` с YAML-frontmatter
-(`name` = имя директории, `description` = триггер).
+(`name` = имя директории, `description` = триггер). Внешний источник и лицензию
+зафиксируй в `THIRD-PARTY-NOTICES.md`.
+
+## Harness maintenance
+
+- Анализ Claude Code и переносимый контракт — `docs/claude-code/`.
+- Эталонные адаптеры — `adapters/claude-code/`, `adapters/opencode/`,
+  `adapters/codex/`, `adapters/kilo/`.
+- Внешние ресурсы (EGM, `migrate-to-rust`, `reframe`) —
+  `docs/references/external-harness-resources.md`.
+- Меняешь harness — проверь `harness-eval`, обнови `README.md` и
+  `THIRD-PARTY-NOTICES.md`, прогони проверки из `.agents/shared/checks.md`.
 
 ## Worktrees (опционально)
 
@@ -84,6 +102,9 @@ frontmatter. Имена директорий должны совпадать с 
 - **Destructive operations:** `rm -rf`, `rsync --delete`, очистка пользовательских данных —
   сначала dry-run/дифф и подтверждение.
 - **Секреты:** токены и пароли не пишутся в код и коммиты; `.env` остаётся gitignored.
+- **Secret Guard (если установлен):** `git commit`/`git push` с секретом блокируются.
+  Маркер `secret-guard:allow` — только для доказанных ложных срабатываний, не для
+  обхода защиты.
 
 ## Notifications
 

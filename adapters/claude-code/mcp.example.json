@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "example-readonly": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["<path-to-your-mcp-server>/index.mjs"],
+      "env": {
+        "EXAMPLE_API_URL": "<url>"
+      }
+    },
+    "example-http": {
+      "type": "http",
+      "url": "<https://your-mcp-endpoint>/mcp"
+    }
+  }
+}

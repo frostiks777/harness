@@ -1,0 +1,31 @@
+# Codex base config example.
+# Copy to ~/.codex/config.toml only for a fresh setup, or merge the keys into
+# the existing config. Never overwrite model/auth/MCP blindly.
+
+model = "<model>"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+# Windows-specific sandbox. "elevated" is broader than workspace-write; keep it
+# only if the project needs it and you understand the trade-off.
+[windows]
+sandbox = "elevated"
+
+# MCP is opt-in. Secrets belong in env, not in this file.
+[mcp_servers.example]
+command = "node"
+args = ["<path-to-mcp-server>/index.mjs"]
+startup_timeout_sec = 30.0
+tool_timeout_sec = 450.0
+
+[mcp_servers.example.env]
+EXAMPLE_API_URL = "<url>"
+
+[analytics]
+enabled = false
+
+[otel]
+exporter = "none"
+metrics_exporter = "none"
+trace_exporter = "none"
