@@ -1,6 +1,6 @@
 ---
 name: browser-skill
-description: Automate the Chromium browser: read pages, fill forms, scrape data, operate tabs, test a UI, or debug a website. Variant for the DeepSeek Harness (DSH) included, where browser_* tools are injected directly. Use when the user asks to drive a real browser to navigate, read or interact with a page, fill forms, scrape, debug, automation, e2e testing, click, hover, scroll, screenshot, or anything that requires the users actual logins.
+description: "Automate the Chromium browser: read pages, fill forms, scrape data, operate tabs, test a UI, or debug a website. Variant for the DeepSeek Harness (DSH) included, where browser_* tools are injected directly. Use when the user asks to drive a real browser to navigate, read or interact with a page, fill forms, scrape, debug, automation, e2e testing, click, hover, scroll, screenshot, or anything that requires the users actual logins."
 ---
 
 # browser-skill
