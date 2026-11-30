@@ -1,6 +1,6 @@
 ---
 name: ponytail
-description: Use before adding a new dependency, abstraction, wrapper, helper, or file — «добавь либу», «вынеси в модуль», «сделай обёртку», «нужен util-хелпер». Force-check: can the task be solved with an existing component, a config value, an existing dep from package.json, or a 1–5 line inline edit? Only if not — propose the new abstraction and justify it in one sentence.
+description: "Use before adding a new dependency, abstraction, wrapper, helper, or file — «добавь либу», «вынеси в модуль», «сделай обёртку», «нужен util-хелпер». Force-check: can the task be solved with an existing component, a config value, an existing dep from package.json, or a 1–5 line inline edit? Only if not — propose the new abstraction and justify it in one sentence."
 ---
 
 # Ponytail

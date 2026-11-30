@@ -5,7 +5,7 @@
 permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); скиллов, исключённых из-за лицензии,
 нет.
 
-Публикуемый набор — **84 скилла**. Два проектных скилла, `apply-design` и `apply-design-v2`,
+Публикуемый набор — **86 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
 в него не входят по решению Task 6: они привязаны к конкретному проекту-донору, а не к
 лицензионным ограничениям.
 
@@ -75,6 +75,31 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); скиллов, 
 - Скиллы: `archify-review`.
 - Полный текст: https://github.com/tt-a1i/archify/blob/main/LICENSE
 
+## Скиллы из google/skills
+
+- Источник: https://github.com/google/skills (путь `skills/developers/migrate-to-rust`,
+  upstream commit `e25d04c`).
+- Лицензия: Apache License 2.0, Copyright 2026 Google LLC.
+- Скиллы: `migrate-to-rust`. Копия сохранена без изменений.
+- Файл лицензии рядом со скиллом: `.agents/skills/migrate-to-rust/LICENSE.txt`.
+- Полный текст: https://github.com/google/skills/blob/main/LICENSE
+
+## elephant-goldfish-model
+
+- Источник: https://github.com/google/elephant-goldfish-model (upstream commit
+  `4693375`, plugin version 0.1.1).
+- Лицензия: Apache License 2.0, Copyright 2026 Google LLC.
+- Скиллы: `elephant-goldfish-model`. Это обёртка: внутри сохранён полный upstream-бандл
+  EGM — 8 канонических sub-skills в `skills/`, 10 персон ревьюеров в `agents/`,
+  стандарты в `resources/document_standards/`, документация в `docs/`.
+- Адаптация: в канонических sub-skills `${CLAUDE_PLUGIN_ROOT}` переписан на пути
+  относительно бандла; добавлен wrapper `SKILL.md` с маршрутизацией и правилами запуска
+  Goldfish-ревью через subagent. Остальной upstream-текст не менялся. Карта изменений и
+  pin коммита — `.agents/skills/elephant-goldfish-model/UPSTREAM.json`.
+- Файл лицензии: `.agents/skills/elephant-goldfish-model/LICENSE`.
+- Upstream отмечает, что проект не является официально поддерживаемым продуктом Google.
+- Полный текст: https://github.com/google/elephant-goldfish-model/blob/main/LICENSE
+
 ## Скиллы из tech-leads-club/agent-skills
 
 - Источник: https://github.com/tech-leads-club/agent-skills
@@ -125,6 +150,8 @@ CC BY 4.0), разрешающая перераспространение с с�
 
 - MIT: https://opensource.org/license/mit ; полный текст также в `LICENSE` этого
   репозитория.
-- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0 ; копия для
-  `gh-address-comments` лежит в `.agents/skills/gh-address-comments/LICENSE.txt`.
+- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0 ; копии лежат в
+  `.agents/skills/gh-address-comments/LICENSE.txt`,
+  `.agents/skills/migrate-to-rust/LICENSE.txt` и
+  `.agents/skills/elephant-goldfish-model/LICENSE`.
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/legalcode
