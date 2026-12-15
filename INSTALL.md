@@ -79,6 +79,10 @@
   Kilo Code и Antigravity: CLI `fh`, команды `/fh-*`, MCP-сервер и навык.
   Ставится через `adapters/fusion-harness/install.sh`; подробности —
   `adapters/fusion-harness/README.md`.
+- **`context-mode`** — локальный плагин `mksglu/context-mode` (SQLite FTS5-индекс
+  вывода инструментов): ставится во все харнесы через
+  `adapters/context-mode/install.sh`; подробности —
+  `adapters/context-mode/README.md`.
 
 ## Шаг 3 — адаптация
 

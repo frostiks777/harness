@@ -195,13 +195,26 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единстве
   и Pi — порт под этот харнесс; см. `adapters/fusion-harness/README.md`.
 - Полный текст лицензии: https://github.com/disler/fusion-harness/blob/main/LICENSE
 
+## context-mode (адаптер)
+
+- Источник: https://github.com/mksglu/context-mode (npm `context-mode` 2.2.20)
+- Лицензия: **Elastic License 2.0 (ELv2)**, Copyright (c) Mert Koseoglu.
+- Что заимствовано: ничего; `adapters/context-mode/` содержит только
+  идемпотентный установщик и документацию. Сам пакет ставится из npm в
+  `~/.local` и в репозиторий не вендорится.
+- Адаптер настраивает OpenCode, Pi, VS Code, Kilo Code, Antigravity, DSH и
+  глобальные навыки `~/.agents/skills`; см. `adapters/context-mode/README.md`.
+- Полный текст лицензии: https://github.com/mksglu/context-mode/blob/main/LICENSE
+
 ## Исключения по лицензии
 
-Один источник не является чисто permissive: `senior-secops` распространяется под
+Один вендоренный источник не является чисто permissive: `senior-secops` распространяется под
 MIT + Commons Clause. Commons Clause разрешает использование, изменение и бесплатное
 распространение, но запрещает продажу скилла и платный хостинг на его основе. Если
 репозиторий будет продаваться как продукт, этот скилл нужно исключить из такой поставки.
-Остальные внешние источники — MIT, Apache-2.0 или CC BY 4.0.
+Отдельно `context-mode` (ELv2) не вендорится: его устанавливает из npm адаптер
+`adapters/context-mode/install.sh`. Остальные внешние источники — MIT, Apache-2.0 или
+CC BY 4.0.
 
 ## Тексты лицензий
 

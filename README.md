@@ -42,6 +42,10 @@
   во все харнесы (Pi, OpenCode, DSH, Kilo Code, Antigravity): общий CLI `fh`, нативные
   команды `/fh-*`, MCP-сервер и скилл `fusion-harness`. Подробности —
   [adapters/fusion-harness/README.md](adapters/fusion-harness/README.md).
+- `adapters/context-mode/` — установщик [mksglu/context-mode](https://github.com/mksglu/context-mode)
+  во все харнесы (OpenCode, Pi, VS Code, Kilo Code, Antigravity, DSH и Claude Code при
+  наличии): MCP-инструменты `ctx_*`, hooks и навыки; подробности —
+  [adapters/context-mode/README.md](adapters/context-mode/README.md).
 
 ## DSH add-ons
 
