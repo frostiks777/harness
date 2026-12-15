@@ -1,0 +1,23 @@
+# Local stack provisioned for this machine: OpenCode Go + MiniMax (keys in .env)
+- name: rune
+  model: opencode-go/deepseek-v4-pro
+  thinking: high
+  architect: true
+  color: "#A78BFA"
+  append_system_prompt:
+    - system_prompt_fixing_opus_5_great_communication.md
+
+- name: flux
+  model: opencode-go/deepseek-v4.1-flash
+  thinking: medium
+  primary: true
+  color: "#F59E0B"
+  append_system_prompt:
+    - system_prompt_fixing_opus_5_great_communication.md
+
+- name: drift
+  model: minimax/MiniMax-M4
+  thinking: medium
+  color: "#34D399"
+  append_system_prompt:
+    - system_prompt_fixing_opus_5_great_communication.md

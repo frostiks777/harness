@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+if command -v bun >/dev/null 2>&1; then
+  exec bun "$ROOT/core/cli.ts" "$@"
+fi
+if command -v node >/dev/null 2>&1; then
+  exec node --experimental-strip-types "$ROOT/core/cli.ts" "$@"
+fi
+printf 'fh: требуется bun или node\n' >&2
+exit 127

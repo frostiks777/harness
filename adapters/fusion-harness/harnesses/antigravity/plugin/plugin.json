@@ -1,0 +1,8 @@
+{
+  "name": "fusion-harness",
+  "version": "0.1.0",
+  "author": "Andrew (port of disler/fusion-harness)",
+  "homepage": "https://github.com/disler/fusion-harness",
+  "repository": "https://github.com/disler/fusion-harness",
+  "logo": "assets/logo.svg"
+}

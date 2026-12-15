@@ -1,0 +1,11 @@
+{
+  "name": "opencode-fusion-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode native plugin for the portable fusion-harness engine.",
+  "exports": {
+    ".": "./index.ts",
+    "./tui": "./tui.tsx"
+  }
+}

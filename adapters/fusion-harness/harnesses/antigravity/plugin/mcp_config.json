@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fh": {
+      "command": "__FH_BIN__",
+      "args": ["mcp"]
+    }
+  }
+}

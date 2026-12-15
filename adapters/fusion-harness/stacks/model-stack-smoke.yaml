@@ -1,0 +1,14 @@
+- name: rune
+  model: opencode-go/deepseek-v4.1-flash
+  thinking: off
+  architect: true
+  color: "#A78BFA"
+- name: flux
+  model: opencode-go/deepseek-v4-pro
+  thinking: off
+  primary: true
+  color: "#F59E0B"
+- name: drift
+  model: minimax/MiniMax-M4
+  thinking: off
+  color: "#34D399"

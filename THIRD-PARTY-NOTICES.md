@@ -181,6 +181,20 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единстве
 
 `apply-design` и `apply-design-v2` — проектные и в публикуемый набор не входят.
 
+## fusion-harness (адаптер)
+
+- Источник: https://github.com/disler/fusion-harness
+- Лицензия: **MIT**, Copyright (c) 2026 IndyDevDan.
+- Что заимствовано: промпт-контракты `adapters/fusion-harness/prompts/`
+  (из `extensions/fusion-harness/prompts/`) и производные модули
+  `adapters/fusion-harness/core/` (`model-stack`, `prompt-library`,
+  `collaboration-graph`, `writer-lease`, `child-runner`, `runtime`);
+  upstream-репозиторий при установке клонируется отдельно в
+  `~/github/fusion-harness` без изменений.
+- Адаптер и навык `fusion-harness` для OpenCode, DSH, Kilo Code, Antigravity
+  и Pi — порт под этот харнесс; см. `adapters/fusion-harness/README.md`.
+- Полный текст лицензии: https://github.com/disler/fusion-harness/blob/main/LICENSE
+
 ## Исключения по лицензии
 
 Один источник не является чисто permissive: `senior-secops` распространяется под

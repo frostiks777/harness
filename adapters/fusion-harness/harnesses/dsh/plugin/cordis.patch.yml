@@ -1,0 +1,3 @@
+- insert:
+    - id: fusion-harness
+      name: '@local/dsh-fusion-harness'

@@ -1,0 +1,13 @@
+{
+  "name": "fusion-harness-adapter",
+  "private": true,
+  "type": "module",
+  "description": "Multi-harness port of disler/fusion-harness: shared headless engine + native adapters for OpenCode, DSH, Kilo Code, Antigravity, and Pi.",
+  "scripts": {
+    "test": "bun test tests",
+    "fh": "bun core/cli.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  }
+}
