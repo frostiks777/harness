@@ -17,5 +17,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# SDD-workspace (черновики исполнения плана)
+# SDD-workspace и артефакты проверок агентов
 .superpowers/
+.agents-runs/
+.harness-eval/

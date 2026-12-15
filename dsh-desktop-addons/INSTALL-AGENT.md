@@ -70,6 +70,10 @@ ls -la "$HOME/.dsh/local-plugins" 2>/dev/null || echo "NO_LOCAL_PLUGINS"
 
 ## Шаг 1 — установка
 
+Перед запуском спроси у владельца, нужны ли только UI-плагины или также персональные патчи
+профилей (`profile/*/cordis.patch.yml` со списком моделей `opencode-go`) и `~/.dsh/AGENTS.md`.
+Если у владельца уже настроен свой провайдер/модели — используй `SKIP_PROFILE_FILES=1`.
+
 Из корня репозитория:
 
 ```bash
@@ -124,24 +128,33 @@ bash dsh-desktop-addons/install.sh
    Ожидание: шесть совпадений — три `link:`-зависимости и три bundle
    (`dsh-session-cost`, `dsh-git-panel`, `dsh-chat-rail`).
 
-3. **Патч профиля содержит наши настройки:**
+3. **Патч профиля содержит наши настройки** *(пропусти при `SKIP_PROFILE_FILES=1`)*:
 
-   ```bash
-   grep -n 'ui-chat\|agent-default-model\|permission' "$HOME/.dsh/profiles/<p>/cordis.patch.yml"
-   ```
+   - для `desktop`:
 
-   Ожидание: строки с `ui-chat`, `agent-default-model`, `permission` (если не использовался
-   `SKIP_PROFILE_FILES=1`).
+     ```bash
+     grep -n 'ui-chat\|agent-default-model\|permission' "$HOME/.dsh/profiles/desktop/cordis.patch.yml"
+     ```
 
-4. **Home-патч на месте:**
+     Ожидание: строки `ui-chat`, `agent-default-model`, `permission` и `defaultPreset: workspace-write`.
+
+   - для `web`:
+
+     ```bash
+     grep -n 'agent-default-model\|llm-pi-ai' "$HOME/.dsh/profiles/web/cordis.patch.yml"
+     ```
+
+     Ожидание: строки `agent-default-model` и `llm-pi-ai`.
+
+4. **Home-патч на месте** *(пропусти при `SKIP_PROFILE_FILES=1`)*:
 
    ```bash
    grep -n 'preset-explore\|mcp-shadcn' "$HOME/.dsh/cordis.patch.yml"
    ```
 
-   Ожидание: обе секции (если не использовался `SKIP_PROFILE_FILES=1`).
+   Ожидание: обе секции.
 
-5. **Личные инструкции:**
+5. **Личные инструкции** *(пропусти при `SKIP_PROFILE_FILES=1` или `KEEP_HOME_AGENTS=1`)*:
 
    ```bash
    grep -n 'Talk to me in Russian' "$HOME/.dsh/AGENTS.md"
@@ -198,6 +211,9 @@ rm -rf "$HOME/.dsh/local-plugins/dsh-chat-rail" \
 
 ## Ограничения
 
+- **Безопасный пресет по умолчанию в `desktop`:** в `profile/desktop/cordis.patch.yml`
+  стоит `defaultPreset: workspace-write` (`approval: ask`). Режим `danger-full-access`
+  оставлен в списке пресетов — при необходимости владелец может выбрать его в интерфейсе DSH.
 - **Ключ провайдера не переносится.** В `profile/*/cordis.patch.yml` указана только
   переменная `OPENCODE_GO_API_KEY`. Если на новой машине другой провайдер или модели —
   поправь патч после установки и скажи владельцу.

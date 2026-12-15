@@ -87,7 +87,7 @@ the same sitting are two items, even if adjacent.
 ## Publish
 
 Remove the entries you turned into tasks from `ai/inbox.md`; leave anything you didn't
-process (and say why in your report — e.g. too vague, needs a decision from Andrew first).
+process (and say why in your report — e.g. too vague, needs a decision from the owner first).
 
 ```bash
 git add ai/inbox.md ai/tasks/<every touched path>

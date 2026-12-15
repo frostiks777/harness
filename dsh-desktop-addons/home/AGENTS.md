@@ -66,12 +66,17 @@ A task that ends with a chat message and no notification looks like the agent
 is still working or has stalled; the end-of-task ping is the signal that the
 turn is over.
 
-Default to both channels the project already ships, in the same turn:
-`scripts/notify.ps1` through `powershell.exe` (the script needs Windows
-PowerShell 5.1, not `pwsh`) for the desktop toast, and the Telegram bridge
-(`node telegram-bot/notify.mjs …`) for the phone. If the project documents a
-different channel or only one, that documentation wins. Keep messages short,
-in the user's language, with no secrets.
+When the project ships notification channels, use what is actually present in the
+workspace (never fail or try to run missing scripts):
+
+- `scripts/notify.ps1` (if present in the repo, via `powershell.exe` 5.1 — not `pwsh`)
+  for the desktop toast;
+- `telegram-bot/notify.mjs` (only if both `telegram-bot/notify.mjs` and
+  `telegram-bot/.env` exist) for the phone.
+
+If the project documents a different channel, that documentation wins; if no
+notification script is present, end cleanly in chat. Keep messages short, in the
+user's language, with no secrets.
 
 ## Working style
 

@@ -41,7 +41,10 @@ bash dsh-desktop-addons/install.sh
 2. подключают три `link:`-зависимости и три bundle в `package.json` **каждого
    выбранного профиля** — по умолчанию во все найденные среди `desktop` и `web`;
 3. заменяют `cordis.patch.yml` выбранных профилей, `~/.dsh/cordis.patch.yml` и
-   `~/.dsh/AGENTS.md` — с бэкапами;
+   `~/.dsh/AGENTS.md` — с бэкапами (для установки **только UI-плагинов** без персональных
+   моделей и правил используйте `SKIP_PROFILE_FILES=1` / `-SkipProfileFiles`; в
+   `profile/desktop/cordis.patch.yml` по умолчанию активен безопасный пресет
+   `workspace-write` с подтверждением команд);
 4. запускают pnpm для каждого профиля, чтобы появились симлинки `node_modules/@local/*`.
 
 После успеха перезапустите DSH Desktop; для `dsh web` обновите страницу в браузере.

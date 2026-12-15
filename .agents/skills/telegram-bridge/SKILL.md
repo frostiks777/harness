@@ -7,6 +7,8 @@ description: Use when notifying the user via the personal Telegram bridge or awa
 
 Персональный мост в Telegram для согласований, когда пользователь не у компа. Код — в `telegram-bot/`: **скрипты и README трекаются в git**, состояние (`.env`, `inbox.jsonl`, `outbox.jsonl`, `decisions.jsonl`, `.bot.pid`, `.bot.lock`) — в `.gitignore`. Ноль зависимостей.
 
+> Примечание: скрипты `telegram-bot/` и плагин `.opencode/plugins/telegram-autostart.js` не входят в базовое ядро этого дистрибутива — применяй этот скилл только если в целевом проекте развёрнут `telegram-bot/`.
+
 ## Когда применять
 
 - Агент упёрся в вопрос/выбор/блокер и ждёт решения (тот же случай, что и Windows-тост в `AGENTS.md`).

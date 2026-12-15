@@ -28,7 +28,7 @@
 
 ## AI-assisted development cycle
 
-Небольшая механическая работа: `ai/inbox.md` → задачи в `ai/tasks/<date>/<slug>/`.
+Небольшая механическая работа (если в проекте используется очередь задач): `ai/inbox.md` → задачи в `ai/tasks/<date>/<slug>/`.
 Крупная фича или баг (публичный API, верхнеуровневое UX, формат данных, > ~2 файлов) —
 сначала GitHub Issue, потом работа.
 
@@ -112,8 +112,8 @@ frontmatter. Имена директорий должны совпадать с 
 (2) успешный релиз — push прошёл, CI/деплой зелёные, задача закрыта.
 
 Каналы: Windows-тост `powershell.exe -NoProfile -ExecutionPolicy Bypass -File
-scripts/notify.ps1 "Заголовок" "Текст"` (сам файл `scripts/notify.ps1` обязан быть UTF-8 с BOM; запускать через `powershell.exe`
-5.1, не `pwsh` 7); Telegram — если установлен адаптер `telegram/`.
+scripts/notify.ps1 "Заголовок" "Текст"` (если файл `scripts/notify.ps1` есть в проекте; сам файл обязан быть UTF-8 с BOM и запускаться через `powershell.exe`
+5.1, не `pwsh` 7); Telegram — только если в проекте настроен `telegram-bot/` (см. скилл `telegram-bridge`; сам адаптер в базовое ядро пока не включён).
 
 ## Agent behavior
 

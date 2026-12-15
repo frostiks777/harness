@@ -56,7 +56,9 @@
       danger-full-access:
         sandbox: danger-full-access
         approval: never
-    defaultPreset: danger-full-access
+    # Safe default: write inside the workspace with explicit approval for shell/commands.
+    # Switch to danger-full-access per-session in the DSH UI when needed.
+    defaultPreset: workspace-write
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
