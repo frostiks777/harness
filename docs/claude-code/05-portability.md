@@ -287,7 +287,7 @@ singular `agent`, внутри `permission`, не `permissions`):
 2. Глобальные инструкции — `~/.config/kilo/AGENTS.md`; в 7.8.40 добавьте
    абсолютный путь в `instructions` файла `~/.config/kilo/kilo.json`.
 3. Скиллы — `skills.paths: [".agents/skills"]` в проектном конфиге. Не
-   добавляйте все 88 скиллов в глобальный конфиг: это раздувает контекст.
+   добавляйте все 89 скиллов в глобальный конфиг: это раздувает контекст.
 4. MCP — плоский `mcp`, не `mcp.servers`.
 5. Проверить: `kilo debug config` (ключи `permission`, `skills.paths`, `mcp`),
    `kilo debug skill` (список скиллов).

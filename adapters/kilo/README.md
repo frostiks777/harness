@@ -93,7 +93,7 @@ Kilo does not read `.agents/skills` unless it is listed. Add:
 }
 ```
 
-Do not add the harness's full 88-skill tree to the **global** config: every
+Do not add the harness's full 89-skill tree to the **global** config: every
 skill description consumes context in every session. Add it per project, or
 copy only the skills that project uses.
 

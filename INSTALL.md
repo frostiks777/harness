@@ -38,7 +38,7 @@
 Скопируй в целевой проект, сохраняя dotfiles:
 
 - `AGENTS.md`
-- `.agents/` (88 скиллов и `shared/checks.md`)
+- `.agents/` (89 скиллов и `shared/checks.md`)
 - `opencode.jsonc`
 - `docs/agents/` (`issue-tracker.md`, `triage-labels.md`, `code-comments.md`)
 - `scripts/notify.ps1`
@@ -84,7 +84,7 @@
 Выполни каждый пункт и приложи доказательство (команда + вывод). Пункт без доказательства
 не считается выполненным.
 
-1. **Файлы на месте**: ядро; `.agents/skills` = 88; лишнего нет.
+1. **Файлы на месте**: ядро; `.agents/skills` = 89; лишнего нет.
 2. **Плейсхолдеры закрыты**: `grep` по `<!-- заполни`/`{{` в `AGENTS.md` и
    `.agents/shared/checks.md` не находит их (кроме сознательно пустых секций).
 3. **`opencode.jsonc` валиден**, модель — из ответа владельца. Если OpenCode установлен,

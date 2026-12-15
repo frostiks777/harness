@@ -6,7 +6,7 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единстве
 `senior-secops` с условием Commons Clause (свободное использование и распространение
 разрешены, продажа — нет). Скиллов, полностью исключённых из-за лицензии, нет.
 
-Публикуемый набор — **88 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
+Публикуемый набор — **89 скиллов**. Два проектных скилла, `apply-design` и `apply-design-v2`,
 в него не входят по решению Task 6: они привязаны к конкретному проекту-донору, а не к
 лицензионным ограничениям.
 
@@ -129,6 +129,16 @@ permissive-лицензии (MIT, Apache-2.0 или CC BY 4.0); единстве
 - Полный текст: https://github.com/borghei/Claude-Skills/blob/main/LICENSE
 - Это единственный источник в наборе не под чисто permissive-лицензией — остальные
   MIT / Apache-2.0 / CC BY 4.0.
+
+## liquid-glass
+
+- Источник: https://github.com/bilalgursen/liquid-glass (каталог `skills/liquid-glass`,
+  upstream commit `ce60ac1`).
+- Лицензия: MIT, Copyright (c) 2026 Bilal Abdullah Gürşen.
+- Скиллы: `liquid-glass` (`SKILL.md` и `references/` из каталога скилла upstream).
+- Файл лицензии рядом со скиллом: `.agents/skills/liquid-glass/LICENSE`.
+- Навык устанавливает React-компоненты Liquid Glass UI (WebGL2) через shadcn CLI; движок
+  и шейдеры не переписываются.
 
 ## Скиллы из tech-leads-club/agent-skills
 
